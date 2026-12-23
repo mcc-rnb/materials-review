@@ -27,7 +27,7 @@
 <text x="870.0" y="152.0" class="lab reg" text-anchor="end">珠光体型：P / S / T</text>
 <text x="870.0" y="255.3" class="lab reg" text-anchor="end">上贝氏体 B上</text>
 <text x="870.0" y="342.3" class="lab reg" text-anchor="end">下贝氏体 B下</text>
-<text x="370.3" y="434.8" class="lab reg" text-anchor="middle">马氏体 M + 残余奥氏体 A残</text>
+<text x="460.0" y="434.8" class="lab reg" text-anchor="middle">马氏体 M + 残余奥氏体 A残</text>
 <line x1="280.0" y1="500.0" x2="280.0" y2="505.0" stroke="#334155" stroke-width="1.3"/>
 <text x="280.0" y="524.0" class="lab axis" text-anchor="middle">1</text>
 <line x1="430.0" y1="500.0" x2="430.0" y2="505.0" stroke="#334155" stroke-width="1.3"/>
@@ -58,9 +58,9 @@
 <text x="268.0" y="70.0" class="lab axis" text-anchor="end">800</text>
 <text x="580" y="598" class="lab axis-title" text-anchor="middle">等温时间 / s（对数坐标）</text>
 <text x="42" y="282" class="lab axis-title" text-anchor="middle" transform="rotate(-90 42 282)">温度 / ℃</text>
-<text x="268.0" y="109.7" class="lab small" text-anchor="end" fill="#b91c1c">A₁ 727℃</text>
-<text x="268.0" y="366.9" class="lab small" text-anchor="end" fill="#b91c1c">Ms ≈230℃</text>
-<text x="268.0" y="518.0" class="lab small" text-anchor="end" fill="#475569">Mf &lt; 室温</text>
+<text x="232.0" y="109.7" class="lab small" text-anchor="end" fill="#b91c1c">A₁ 727℃</text>
+<text x="232.0" y="366.9" class="lab small" text-anchor="end" fill="#b91c1c">Ms ≈230℃</text>
+<text x="232.0" y="518.0" class="lab small" text-anchor="end" fill="#475569">Mf &lt; 室温</text>
 <text x="870.0" y="194.9" class="lab small" text-anchor="end" fill="#475569">550℃</text>
 <text x="870.0" y="303.7" class="lab small" text-anchor="end" fill="#475569">350℃</text>
 </svg>

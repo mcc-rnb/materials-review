@@ -2,6 +2,14 @@
 
 西安交通大学机械类课程《工程材料基础》2026 秋期末复习用的静态站点，纯前端、无后端、进度只存本机浏览器。
 
+## 本次修复（v3）
+
+- 修掉两张 SVG 里的文字压字与压线：
+  - `assets/img/fe-c.svg`：左侧 6 个温度标注（1538 / 1495 / 1394 / 1148 / 912 / 727 ℃）与坐标轴刻度彻底分开；补上 **1495 ℃ 包晶线温度标注**（原来图注写了三条水平线但图上没标）；E、B、Q、L+γ、α+γ、Acm（ES）各标注移出线条与相邻文字；0.0218 加引线指向坐标轴。
+  - `assets/img/ttt.svg`：A₁ 727 ℃、Ms ≈230 ℃、Mf < 室温 三个标注移出坐标轴刻度区；「马氏体 M + 残余奥氏体 A残」居中，不再压住刻度。
+- `tools/` 补齐：第 2、3 章的图片现在写在 `content_chapters.py` 里、由 `build_guide.py` 输出（此前 `data/guide.js` 里的 `figures` 是手工加的，重跑脚本会把两张图弄丢）。
+- Service Worker 缓存升到 `materials-review-v3`，安装时用 `cache: 'reload'` 绕过浏览器 HTTP 缓存，三个页面的资源版本号同步到 `?v=3`。
+
 ## 本次升级（v2）
 
 - 讲义第 2 章补入 **Fe–Fe₃C 相图**，第 3 章补入 **共析钢 TTT 图**；两张图都可点击放大。
@@ -76,7 +84,9 @@ data/    questions.js  questions.json  guide.js
 cd tools && python3 build_data.py && python3 build_guide.py
 ```
 
-改完记得同步 bump `sw.js` 里的 `CACHE` 名和三个页面里的 `?v=` 版本号，否则旧缓存会继续生效。当前版本为 `CACHE = 'materials-review-v2'`。
+改完记得同步 bump `sw.js` 里的 `CACHE` 名和三个页面里的 `?v=` 版本号，否则旧缓存会继续生效。当前版本为 `CACHE = 'materials-review-v3'`。
+
+`build_guide.py` 重跑出的 `data/guide.js` 与线上内容一致，只有换行是 LF（线上那份是 CRLF），所以重跑后 git 会显示整个文件变更，属正常现象。
 
 ## 说明
 

@@ -1,14 +1,18 @@
 /* 工程材料基础期末复习站：静态页面与题库可离线使用 */
-const CACHE = 'materials-review-v2';
+const CACHE = 'materials-review-v3';
 const CORE = [
   './', './index.html', './quiz.html', './guide.html',
-  './assets/styles.css?v=2', './assets/common.js?v=2', './assets/home.js?v=2',
-  './assets/quiz.js?v=2', './assets/guide.js?v=2',
-  './data/questions.js?v=2', './data/guide.js?v=2',
+  './assets/styles.css?v=3', './assets/common.js?v=3', './assets/home.js?v=3',
+  './assets/quiz.js?v=3', './assets/guide.js?v=3',
+  './data/questions.js?v=3', './data/guide.js?v=3',
   './assets/img/cct.png', './assets/img/fe-c.svg', './assets/img/ttt.svg'
 ];
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
+  event.waitUntil(
+    caches.open(CACHE)
+      .then(cache => cache.addAll(CORE.map(url => new Request(url, { cache: 'reload' }))))
+      .then(() => self.skipWaiting())
+  );
 });
 self.addEventListener('activate', event => {
   event.waitUntil(
