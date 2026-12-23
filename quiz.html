@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1514">
+  <script>
+    (function () {
+      var root = document.documentElement, key = 'matTheme.v1';
+      function paint(theme, persist) {
+        var dark = theme !== 'light';
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+        root.style.colorScheme = dark ? 'dark' : 'light';
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', dark ? '#0f1514' : '#f3f5f2');
+        var button = document.getElementById('theme-toggle');
+        if (button) {
+          var next = dark ? '日间模式' : '夜间模式';
+          button.setAttribute('aria-pressed', dark ? 'true' : 'false');
+          button.setAttribute('aria-label', '切换到' + next);
+          button.setAttribute('title', '切换到' + next);
+          var icon = button.querySelector('.theme-toggle-icon');
+          var label = button.querySelector('.theme-toggle-label');
+          if (icon) icon.textContent = dark ? '☀' : '☾';
+          if (label) label.textContent = dark ? '日间' : '夜间';
+        }
+        if (persist) { try { localStorage.setItem(key, dark ? 'dark' : 'light'); } catch (e) {} }
+      }
+      var saved = null;
+      try { saved = localStorage.getItem(key); } catch (e) {}
+      paint(saved === 'light' ? 'light' : 'dark', false);
+      document.addEventListener('click', function (event) {
+        var target = event.target;
+        var button = target && target.closest ? target.closest('#theme-toggle') : null;
+        if (!button) return;
+        event.preventDefault();
+        event.stopPropagation();
+        event.stopImmediatePropagation();
+        paint(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+      }, true);
+      document.addEventListener('DOMContentLoaded', function () {
+        paint(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
+      });
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232d6a5f'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='white'%3E%E6%9D%90%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="工程材料基础期末刷题：分章练习、客观题自动判分、主观题自评、闭卷模拟卷与错题重做。">
+  <title>刷题 · 工程材料基础期末复习</title>
+  <link rel="stylesheet" href="assets/styles.css?v=1">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到题目</a>
+  <header class="site-header shell compact-header">
+    <div class="header-row">
+      <a class="brand" href="index.html" aria-label="返回复习站首页">
+        <span class="brand-mark">材</span>
+        <span class="brand-name">工程材料基础 · 期末复习</span>
+      </a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换到日间模式" aria-pressed="true" title="切换到日间模式">
+        <span class="theme-toggle-icon" aria-hidden="true">☀</span>
+        <span class="theme-toggle-label">日间</span>
+      </button>
+    </div>
+    <p class="header-sub">期末自测 · 刷题</p>
+  </header>
+
+  <main id="main" class="shell page-main quiz-page">
+    <section class="quiz-heading" aria-live="polite">
+      <a class="back-link" href="index.html">← 返回首页</a>
+      <h1 id="quiz-title">准备题目</h1>
+      <div class="quiz-progress-row"><span id="quiz-position">0 / 0</span><span id="quiz-mode-label"></span></div>
+      <div class="progress-track" aria-hidden="true"><span id="quiz-progress" class="progress-fill"></span></div>
+    </section>
+
+    <details id="excluded-panel" class="excluded-panel" hidden>
+      <summary>本章已剔除 <span id="excluded-count">0</span> 题 · 点开可恢复</summary>
+      <div id="excluded-list"></div>
+      <div class="excluded-actions"><button id="btn-restore-all" class="text-button" type="button">全部恢复</button></div>
+    </details>
+
+    <section id="quiz-empty" class="empty-state" hidden>
+      <span class="empty-symbol" aria-hidden="true">✓</span>
+      <h2 id="empty-title">错题本是空的</h2>
+      <p id="empty-text">做错的题会自动收进错题本，以后再集中重做。</p>
+      <a id="empty-action" class="button primary-button" href="index.html">返回首页</a>
+    </section>
+
+    <section id="question-card" class="question-card" hidden>
+      <div class="question-meta"><span id="question-chapter"></span><span id="question-type" class="type-badge"></span></div>
+      <div id="question-prompt" class="question-prompt"></div>
+      <pre id="question-table" class="question-table" hidden></pre>
+      <p id="question-source" class="question-source" hidden></p>
+      <div class="question-tools"><button id="btn-exclude" class="exclude-button" type="button" aria-label="剔除这道题，本章以后不再出现" hidden>剔除这题</button></div>
+      <div id="option-list" class="option-list"></div>
+      <div id="subjective-panel" class="subjective-panel" hidden>
+        <button id="btn-reveal-answer" class="button secondary-button full-button" type="button">查看参考答案</button>
+        <div id="reference-answer" class="reference-answer" hidden>
+          <p class="reference-kicker">参考答案 · 自评用</p>
+          <div id="reference-body" class="reference-body"></div>
+          <div id="self-grade" class="self-grade" hidden>
+            <button id="btn-self-correct" class="button primary-button" type="button">我答对了</button>
+            <button id="btn-self-wrong" class="button secondary-button" type="button">还要再看</button>
+          </div>
+        </div>
+      </div>
+      <button id="btn-confirm-multi" class="button primary-button full-button" type="button" hidden>确认答案</button>
+      <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+      <div id="after-answer-tools" class="after-answer-tools" hidden>
+        <button id="btn-exclude-after" class="exclude-button" type="button" aria-label="剔除这道题，本章以后不再出现">这题太简单 · 剔除</button>
+      </div>
+      <button id="btn-next" class="button primary-button full-button next-button" type="button" hidden>下一题</button>
+    </section>
+
+    <section id="result-card" class="result-card" hidden>
+      <p id="result-kicker" class="section-kicker">本组完成</p>
+      <h2 id="result-title">复习结果</h2>
+      <div class="score-ring"><span id="result-score">0%</span><small id="result-score-label">正确率</small></div>
+      <div class="result-stats">
+        <div><span id="result-correct">0</span><small>答对</small></div>
+        <div><span id="result-wrong">0</span><small>本组错题</small></div>
+        <div><span id="result-total-wrong">0</span><small id="result-wrong-label">错题本总数</small></div>
+      </div>
+      <p id="result-note" class="result-note"></p>
+      <div class="result-actions">
+        <button id="btn-again" class="button primary-button" type="button">再来一组</button>
+        <a id="btn-do-wrong" class="button secondary-button" href="quiz.html?mode=wrong">做错题</a>
+        <a class="button text-only-button" href="index.html">返回首页</a>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="主要导航">
+    <a href="index.html"><span class="nav-icon" aria-hidden="true">⌂</span><span>首页</span></a>
+    <a class="active" href="quiz.html?mode=random" aria-current="page"><span class="nav-icon" aria-hidden="true">✓</span><span>刷题</span></a>
+    <a href="guide.html"><span class="nav-icon" aria-hidden="true">☷</span><span>讲义</span></a>
+  </nav>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="data/questions.js?v=1"></script>
+  <script src="assets/common.js?v=1"></script>
+  <script src="assets/quiz.js?v=1"></script>
+</body>
+</html>

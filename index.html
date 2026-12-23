@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1514">
+  <script>
+    (function () {
+      var root = document.documentElement, key = 'matTheme.v1';
+      function paint(theme, persist) {
+        var dark = theme !== 'light';
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+        root.style.colorScheme = dark ? 'dark' : 'light';
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', dark ? '#0f1514' : '#f3f5f2');
+        var button = document.getElementById('theme-toggle');
+        if (button) {
+          var next = dark ? '日间模式' : '夜间模式';
+          button.setAttribute('aria-pressed', dark ? 'true' : 'false');
+          button.setAttribute('aria-label', '切换到' + next);
+          button.setAttribute('title', '切换到' + next);
+          var icon = button.querySelector('.theme-toggle-icon');
+          var label = button.querySelector('.theme-toggle-label');
+          if (icon) icon.textContent = dark ? '☀' : '☾';
+          if (label) label.textContent = dark ? '日间' : '夜间';
+        }
+        if (persist) { try { localStorage.setItem(key, dark ? 'dark' : 'light'); } catch (e) {} }
+      }
+      var saved = null;
+      try { saved = localStorage.getItem(key); } catch (e) {}
+      paint(saved === 'light' ? 'light' : 'dark', false);
+      document.addEventListener('click', function (event) {
+        var target = event.target;
+        var button = target && target.closest ? target.closest('#theme-toggle') : null;
+        if (!button) return;
+        event.preventDefault();
+        event.stopPropagation();
+        event.stopImmediatePropagation();
+        paint(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+      }, true);
+      document.addEventListener('DOMContentLoaded', function () {
+        paint(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
+      });
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232d6a5f'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='white'%3E%E6%9D%90%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="工程材料基础期末复习站：11 章题库与讲义、客观题自动判分、主观题自评、闭卷模拟卷、考前 30 问与错题本。">
+  <title>首页 · 工程材料基础期末复习</title>
+  <link rel="stylesheet" href="assets/styles.css?v=1">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header shell">
+    <div class="header-row">
+      <a class="brand" href="index.html" aria-label="返回复习站首页">
+        <span class="brand-mark">材</span>
+        <span class="brand-name">工程材料基础 · 期末复习</span>
+      </a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换到日间模式" aria-pressed="true" title="切换到日间模式">
+        <span class="theme-toggle-icon" aria-hidden="true">☀</span>
+        <span class="theme-toggle-label">日间</span>
+      </button>
+    </div>
+    <p class="header-sub">2026 期末 · 11 章 + 模拟卷 + 考前 30 问</p>
+  </header>
+
+  <main id="main" class="shell page-main">
+    <section class="hero">
+      <p class="eyebrow">ENGINEERING MATERIALS · FINAL REVIEW</p>
+      <h1>成分 + 工艺 → 组织 → 性能，<br>把整本书串成一条线。</h1>
+      <p class="hero-sub">222 道题 · 11 章讲义 · 1 套闭卷模拟 · 考前 30 问 · 进度只存本机</p>
+    </section>
+
+    <section class="entry-grid" aria-label="快捷入口">
+      <a class="entry-card primary-entry" href="quiz.html?mode=random">
+        <span class="entry-kicker">快速开始</span>
+        <span class="entry-title">随机 20 题</span>
+        <span class="entry-desc">只抽单选与多选，做完自动判分。</span>
+        <span class="entry-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="entry-card" href="quiz.html?mode=subjective">
+        <span class="entry-kicker">简答 · 计算 · 画图</span>
+        <span class="entry-title">主观专项</span>
+        <span class="entry-desc">98 道题，对照参考答案自评掌握度。</span>
+        <span class="entry-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="entry-card" href="quiz.html?mode=mock">
+        <span class="entry-kicker">按卷面顺序</span>
+        <span class="entry-title">闭卷模拟卷</span>
+        <span class="entry-desc">21 题、100 分，客观自动、主观自评。</span>
+        <span class="entry-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="entry-card" href="guide.html">
+        <span class="entry-kicker">先理清再记</span>
+        <span class="entry-title">章节讲义</span>
+        <span class="entry-desc">考试地图、复习计划、11 章表格、易混与公式速查。</span>
+        <span class="entry-arrow" aria-hidden="true">→</span>
+      </a>
+    </section>
+
+    <section class="overview" aria-label="复习概况">
+      <div class="overview-item"><span id="stat-done" class="overview-num">0</span><span class="overview-label">已做题</span></div>
+      <div class="overview-item"><span id="stat-wrong" class="overview-num">0</span><span class="overview-label">错题本</span></div>
+      <div class="overview-item"><span id="stat-total" class="overview-num">222</span><span class="overview-label">题库总数</span></div>
+    </section>
+
+    <section class="section-block" aria-labelledby="chapters-title">
+      <div class="section-heading">
+        <div><p class="section-kicker">CHAPTERS</p><h2 id="chapters-title">按章练习</h2></div>
+        <span class="section-note">章节内含主观题自评</span>
+      </div>
+      <div id="chapter-list" class="chapter-list"></div>
+    </section>
+
+    <section class="section-block utility-section" aria-label="复习记录管理">
+      <a class="wrong-book-link" href="quiz.html?mode=wrong">
+        <span class="wrong-book-icon" aria-hidden="true">↺</span>
+        <span class="wrong-book-copy"><strong>错题本</strong><small>客观题答错自动进入；主观题可在自评时加入</small></span>
+        <span id="wrong-link-count" class="count-badge">0 题</span>
+        <span aria-hidden="true">›</span>
+      </a>
+      <button id="btn-clear" class="text-button danger-text" type="button">清空全部记录与剔除</button>
+    </section>
+
+    <p class="privacy-note">题目与讲义取自《工程材料基础 期末复习手册》（西安交通大学机械类课程，2026 秋）。该手册以 2026 秋 10 份课程 PPT 为主干整理，<strong>不是学校官方考纲</strong>；最终范围、题型和分值以任课老师最后一次通知为准。客观题按手册核对，参考答案用于自评。进度、错题和剔除记录只保存在本机浏览器，不上传。</p>
+  </main>
+
+  <nav class="bottom-nav" aria-label="主要导航">
+    <a class="active" href="index.html" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span><span>首页</span></a>
+    <a href="quiz.html?mode=random"><span class="nav-icon" aria-hidden="true">✓</span><span>刷题</span></a>
+    <a href="guide.html"><span class="nav-icon" aria-hidden="true">☷</span><span>讲义</span></a>
+  </nav>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="data/questions.js?v=1"></script>
+  <script src="assets/common.js?v=1"></script>
+  <script src="assets/home.js?v=1"></script>
+</body>
+</html>

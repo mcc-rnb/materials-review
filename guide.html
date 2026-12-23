@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1514">
+  <script>
+    (function () {
+      var root = document.documentElement, key = 'matTheme.v1';
+      function paint(theme, persist) {
+        var dark = theme !== 'light';
+        root.setAttribute('data-theme', dark ? 'dark' : 'light');
+        root.style.colorScheme = dark ? 'dark' : 'light';
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', dark ? '#0f1514' : '#f3f5f2');
+        var button = document.getElementById('theme-toggle');
+        if (button) {
+          var next = dark ? '日间模式' : '夜间模式';
+          button.setAttribute('aria-pressed', dark ? 'true' : 'false');
+          button.setAttribute('aria-label', '切换到' + next);
+          button.setAttribute('title', '切换到' + next);
+          var icon = button.querySelector('.theme-toggle-icon');
+          var label = button.querySelector('.theme-toggle-label');
+          if (icon) icon.textContent = dark ? '☀' : '☾';
+          if (label) label.textContent = dark ? '日间' : '夜间';
+        }
+        if (persist) { try { localStorage.setItem(key, dark ? 'dark' : 'light'); } catch (e) {} }
+      }
+      var saved = null;
+      try { saved = localStorage.getItem(key); } catch (e) {}
+      paint(saved === 'light' ? 'light' : 'dark', false);
+      document.addEventListener('click', function (event) {
+        var target = event.target;
+        var button = target && target.closest ? target.closest('#theme-toggle') : null;
+        if (!button) return;
+        event.preventDefault();
+        event.stopPropagation();
+        event.stopImmediatePropagation();
+        paint(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+      }, true);
+      document.addEventListener('DOMContentLoaded', function () {
+        paint(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
+      });
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232d6a5f'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='white'%3E%E6%9D%90%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="工程材料基础期末讲义：考试地图、复习计划、全书主线、11 章表格、易混对照与公式速查。">
+  <title>讲义 · 工程材料基础期末复习</title>
+  <link rel="stylesheet" href="assets/styles.css?v=1">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header shell">
+    <div class="header-row">
+      <a class="brand" href="index.html" aria-label="返回复习站首页">
+        <span class="brand-mark">材</span>
+        <span class="brand-name">工程材料基础 · 期末复习</span>
+      </a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换到日间模式" aria-pressed="true" title="切换到日间模式">
+        <span class="theme-toggle-icon" aria-hidden="true">☀</span>
+        <span class="theme-toggle-label">日间</span>
+      </button>
+    </div>
+    <p class="header-sub">期末自测 · 讲义</p>
+  </header>
+
+  <main id="main" class="shell page-main guide-page">
+    <section class="guide-hero">
+      <p class="eyebrow">BUILD THE FRAMEWORK FIRST</p>
+      <h1>先抓主线，<br>再按章补洞。</h1>
+      <p>按《工程材料基础 期末复习手册》整理：先看考试地图和全书主线，再按章过“主线 + 必背 + 表格”，最后只翻易混表和公式速查。</p>
+    </section>
+
+    <label class="search-box">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input id="guide-search" type="search" placeholder="搜索：Fe–Fe₃C、杠杆、TTT、回火脆性、晶间腐蚀、W18Cr4V……" autocomplete="off">
+      <span id="search-count" class="search-count"></span>
+    </label>
+
+    <nav class="guide-toc" aria-label="讲义目录">
+      <a class="toc-chip" href="#block-map">考试地图</a>
+      <a class="toc-chip" href="#block-plan">复习计划</a>
+      <a class="toc-chip" href="#block-mainline">全书主线</a>
+      <a class="toc-chip" href="#block-chapters">11 章讲义</a>
+      <a class="toc-chip" href="#block-confusions">易混对照</a>
+      <a class="toc-chip" href="#block-formulas">公式速查</a>
+      <a class="toc-chip" href="#block-bilibili">B站补课</a>
+    </nav>
+
+    <section class="section-block" id="block-map" aria-labelledby="map-title">
+      <div class="section-heading"><div><p class="section-kicker">EXAM MAP</p><h2 id="map-title">考试地图：先拿稳哪些分</h2></div><span class="section-note">表格可左右滑动</span></div>
+      <div id="sec-map" class="guide-section"></div>
+    </section>
+
+    <section class="section-block" id="block-plan" aria-labelledby="plan-title">
+      <div class="section-heading"><div><p class="section-kicker">STUDY PLAN</p><h2 id="plan-title">复习计划：7 天够用，3 天也能冲</h2></div></div>
+      <div id="sec-plan" class="guide-section"></div>
+    </section>
+
+    <section class="section-block" id="block-mainline" aria-labelledby="mainline-title">
+      <div class="section-heading"><div><p class="section-kicker">THE BIG PICTURE</p><h2 id="mainline-title">全书主线：一张图串起来</h2></div></div>
+      <div id="sec-mainline" class="guide-section"></div>
+    </section>
+
+    <section class="section-block" id="block-chapters" aria-labelledby="chapters-title">
+      <div class="section-heading"><div><p class="section-kicker">CHAPTERS</p><h2 id="chapters-title">11 章讲义</h2></div><button id="btn-expand-all" class="text-button" type="button">全部展开</button></div>
+      <div id="chapter-toc" class="chapter-toc"></div>
+      <div id="chapter-guide-list" class="difficulty-cards"></div>
+      <div id="guide-no-results" class="empty-state compact-empty" hidden><h2>没有找到相关内容</h2><p>换一个关键词试试，例如“回火”“杠杆”“铸铁”。</p></div>
+    </section>
+
+    <section class="section-block" id="block-confusions" aria-labelledby="confusions-title">
+      <div class="section-heading"><div><p class="section-kicker">CONFUSION PAIRS</p><h2 id="confusions-title">易混概念对照</h2></div><span class="section-note">判断 / 选择丢分点</span></div>
+      <div id="sec-confusions" class="guide-section"></div>
+    </section>
+
+    <section class="section-block" id="block-formulas" aria-labelledby="formulas-title">
+      <div class="section-heading"><div><p class="section-kicker">FORMULA &amp; DATA</p><h2 id="formulas-title">公式与数据速查</h2></div><span class="section-note">考前 10 分钟只看这一节</span></div>
+      <div id="sec-formulas" class="guide-section"></div>
+    </section>
+
+    <section class="section-block" id="block-bilibili" aria-labelledby="bilibili-title">
+      <div class="section-heading"><div><p class="section-kicker">BILIBILI</p><h2 id="bilibili-title">B站补课清单</h2></div><span class="section-note">按需观看，5–15 分钟一段</span></div>
+      <div id="sec-bilibili" class="guide-section"></div>
+    </section>
+
+    <p class="source-note">讲义内容取自《工程材料基础 期末复习手册》（西安交通大学机械类课程，2026 秋 · 期末复习）。该手册以 2026 秋 10 份课程 PPT 为主干整理，<strong>不是学校官方考纲</strong>；最终范围、题型和分值以任课老师最后一次通知为准。</p>
+  </main>
+
+  <nav class="bottom-nav" aria-label="主要导航">
+    <a href="index.html"><span class="nav-icon" aria-hidden="true">⌂</span><span>首页</span></a>
+    <a href="quiz.html?mode=random"><span class="nav-icon" aria-hidden="true">✓</span><span>刷题</span></a>
+    <a class="active" href="guide.html" aria-current="page"><span class="nav-icon" aria-hidden="true">☷</span><span>讲义</span></a>
+  </nav>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="data/questions.js?v=1"></script>
+  <script src="data/guide.js?v=1"></script>
+  <script src="assets/common.js?v=1"></script>
+  <script src="assets/guide.js?v=1"></script>
+</body>
+</html>
