@@ -159,16 +159,25 @@
       body.appendChild(make('p', 'chapter-line', chapter.line));
       body.appendChild(make('p', 'chapter-exam', `最常见考法：${chapter.exam}`));
 
-      if (chapter.figure) {
+      const figures = [];
+      if (chapter.figure) figures.push(chapter.figure);
+      if (Array.isArray(chapter.figures)) figures.push(...chapter.figures);
+      figures.forEach(fig => {
         const figure = make('figure', 'guide-figure');
+        const link = make('a', 'guide-figure-link');
+        link.href = fig.src;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.setAttribute('aria-label', `放大查看：${fig.caption}`);
         const img = make('img');
-        img.src = chapter.figure.src;
-        img.alt = chapter.figure.caption;
+        img.src = fig.src;
+        img.alt = fig.caption;
         img.loading = 'lazy';
-        figure.appendChild(img);
-        figure.appendChild(make('figcaption', '', chapter.figure.caption));
+        link.appendChild(img);
+        figure.appendChild(link);
+        figure.appendChild(make('figcaption', '', fig.caption));
         body.appendChild(figure);
-      }
+      });
 
       chapter.tables.forEach(table => {
         const card = buildTable(table.title, table.cols, table.rows);
@@ -195,7 +204,8 @@
         JSON.stringify(chapter.tables),
         JSON.stringify(chapter.must),
         JSON.stringify(chapter.traps),
-        JSON.stringify(chapter.selfTest)
+        JSON.stringify(chapter.selfTest),
+        JSON.stringify(figures)
       ].join(' ');
       register(details, fullText);
       details.addEventListener('toggle', updateExpandLabel);

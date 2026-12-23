@@ -2,13 +2,19 @@
 
 西安交通大学机械类课程《工程材料基础》2026 秋期末复习用的静态站点，纯前端、无后端、进度只存本机浏览器。
 
+## 本次升级（v2）
+
+- 讲义第 2 章补入 **Fe–Fe₃C 相图**，第 3 章补入 **共析钢 TTT 图**；两张图都可点击放大。
+- 首页和讲义页加入完整 **PDF 下载**入口。
+- Service Worker 缓存升级到 `materials-review-v2`，避免旧缓存继续生效。
+
 ## 三个页面
 
 | 页面 | 用途 |
 | --- | --- |
-| `index.html` | 首页：快捷入口（随机 20 题 / 主观专项 / 闭卷模拟卷 / 章节讲义）、总进度、13 个章节列表、错题本入口 |
+| `index.html` | 首页：快捷入口（随机 20 题 / 主观专项 / 闭卷模拟卷 / 章节讲义）、总进度、11 章 + 模拟卷 + 附录入口、错题本入口 |
 | `quiz.html` | 刷题：客观题自动判分、主观题对照参考答案自评、章节剔除与恢复、错题重做、结果页 |
-| `guide.html` | 讲义：考试地图、复习计划、全书主线、11 章表格、必背清单、高频陷阱、易混对照、公式与数据速查、B站补课清单，支持关键词搜索 |
+| `guide.html` | 讲义：考试地图、复习计划、全书主线、11 章表格、必背清单、高频陷阱、易混对照、公式与数据速查、B站补课清单，支持关键词搜索；含 Fe–Fe₃C 相图、TTT 图和 CCT 图，可点击放大 |
 
 ## 题库构成
 
@@ -30,16 +36,26 @@
 
 题目与讲义全部取自《工程材料基础 期末复习手册》（西安交通大学机械类课程，2026 秋）。该手册以 2026 秋 10 份课程 PPT 为主干整理，**不是学校官方考纲**；最终考试范围、题型和分值以任课老师最后一次通知为准。客观题答案按手册核对，主观题参考答案仅用于自评。
 
-`app/assets/img/cct.png` 是手册第 17 页的课件原图（共析钢 CCT 实线与 TTT 虚线对比），挂在讲义第 3 章。
+站内图片：
+
+- `assets/img/fe-c.svg`：Fe–Fe₃C 相图（讲义第 2 章）。
+- `assets/img/ttt.svg`：共析钢 TTT 图（讲义第 3 章）。
+- `assets/img/cct.png`：手册第 17 页的课件原图（共析钢 CCT 实线与 TTT 虚线对比），挂在讲义第 3 章。
+
+`assets/materials-review.pdf` 是完整 PDF 版，首页和讲义页均提供下载入口。
 
 ## 本地运行
 
 直接双击 `app/index.html` 即可；或起一个静态服务（离线缓存需要 http/https）：
 
 ```bash
-cd app && python3 -m http.server 8099
+python3 -m http.server 8099
 # 浏览器打开 http://127.0.0.1:8099/
 ```
+
+## 更新线上站
+
+把本目录内容（包括 `.nojekyll`、`assets/`、`data/` 和三个 HTML）覆盖上传到 `mcc-rnb/materials-review` 仓库根目录，等待 GitHub Pages 构建即可。若浏览器仍显示旧版本，强制刷新一次；新的 Service Worker 会自动清理 v1 缓存。
 
 ## 目录结构
 
@@ -47,7 +63,8 @@ cd app && python3 -m http.server 8099
 
 ```
 index.html  quiz.html  guide.html  sw.js  .nojekyll
-assets/  styles.css  common.js  home.js  quiz.js  guide.js  img/cct.png
+assets/  styles.css  common.js  home.js  quiz.js  guide.js
+          img/fe-c.svg  img/ttt.svg  img/cct.png  materials-review.pdf
 data/    questions.js  questions.json  guide.js
 ```
 
@@ -59,10 +76,11 @@ data/    questions.js  questions.json  guide.js
 cd tools && python3 build_data.py && python3 build_guide.py
 ```
 
-改完记得同步 bump `sw.js` 里的 `CACHE` 名和三个页面里的 `?v=` 版本号，否则旧缓存会继续生效。
+改完记得同步 bump `sw.js` 里的 `CACHE` 名和三个页面里的 `?v=` 版本号，否则旧缓存会继续生效。当前版本为 `CACHE = 'materials-review-v2'`。
 
 ## 说明
 
 - 默认夜间模式，右上角按钮切换日间/夜间，选择记在本机。
 - 做题进度、错题本、剔除记录存在 `localStorage`（键 `materialsReview.v1`），不上传任何服务器。
+- 首页与讲义页可直接下载完整 PDF；PDF 不进入 Service Worker 缓存，避免离线包过大。
 - 首页底部「清空全部记录与剔除」可一键重置。

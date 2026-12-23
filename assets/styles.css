@@ -422,6 +422,23 @@ td:first-child { font-weight: 650; white-space: nowrap; }
 .guide-figure { margin: 2px 0 0; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 .guide-figure img { display: block; width: 100%; height: auto; border-radius: 8px; background: #fff; }
 .guide-figure figcaption { margin-top: 8px; color: var(--muted); font-size: 11px; line-height: 1.65; }
+.guide-figure-link { display: block; cursor: zoom-in; border-radius: 8px; }
+.guide-figure-link:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+.hero-actions { margin-top: 14px; }
+.pdf-download {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 7px 13px;
+  border: 1px solid var(--primary);
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.pdf-download:hover { background: var(--primary); color: var(--primary-contrast); }
 
 .guide-toc, .chapter-toc { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 12px; }
 .guide-toc { margin: 14px 0 0; }
