@@ -282,7 +282,9 @@
       questionTable.hidden = true;
     }
     if (item.source) {
-      questionSource.textContent = `出处：手册 ${item.source}`;
+      // 第 14 章（考前记忆清单自测）的 source 自带“记忆清单”前缀，其余题目来自手册
+      const docName = Review.chapterMeta(item.ch)?.kind === 'checklist' ? '' : '手册 ';
+      questionSource.textContent = `出处：${docName}${item.source}`;
       questionSource.hidden = false;
     } else {
       questionSource.hidden = true;
