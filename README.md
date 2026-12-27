@@ -2,7 +2,15 @@
 
 线上地址：https://mcc-rnb.github.io/materials-review/ （GitHub Pages，main 分支根目录，纯静态、默认夜间模式）
 
-## 当前版本（v5 · 化工工艺学替换版）
+## 当前版本（v6 · 化工工艺学替换版 + 抗 CDN 503 自动重试）
+
+线上实测发现 GitHub Pages CDN 偶发对个别静态 JS/CSS 文件返回 503（每次挂的文件不固定，会导致页面脚本不执行）。v6 改动：
+
+- 三个页面底部的外部 `<script>` 改为按依赖顺序逐个动态加载（保持执行顺序），任一文件 `onerror` 自动带退避重试最多 6 次；加载期间显示简短状态提示，全部加载完成后移除。
+- `styles.css` 的 `<link>` 增加 `onerror` 重试。
+- Service Worker 缓存名升级为 `materials-review-chem-v2`（资源版本号 `?v=6`），并在 fetch 中对非 2xx 响应自动回源重试最多 3 次。已用 Playwright 模拟 `common.js` 连续 3 次 503 等场景验证页面可自动恢复。
+
+### v5 · 化工工艺学替换版内容
 
 应用户要求（明确选择“替换工程材料基础站题库”），2026-12-27 将本站整体替换为 **化工工艺学** 复习内容：
 

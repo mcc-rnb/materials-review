@@ -1,10 +1,10 @@
 /* 化工工艺学期末复习站：静态页面与题库可离线使用 */
-const CACHE = 'materials-review-chem-v1';
+const CACHE = 'materials-review-chem-v2';
 const CORE = [
   './', './index.html', './quiz.html', './guide.html',
-  './assets/styles.css?v=5', './assets/common.js?v=5', './assets/home.js?v=5',
-  './assets/quiz.js?v=5', './assets/guide.js?v=5',
-  './data/questions.js?v=5', './data/guide.js?v=5'
+  './assets/styles.css?v=6', './assets/common.js?v=6', './assets/home.js?v=6',
+  './assets/quiz.js?v=6', './assets/guide.js?v=6',
+  './data/questions.js?v=6', './data/guide.js?v=6'
 ];
 self.addEventListener('install', event => {
   event.waitUntil(
@@ -38,10 +38,12 @@ self.addEventListener('fetch', event => {
   }
   event.respondWith(
     caches.match(request).then(cached => {
-      const network = fetch(request).then(response => {
+      const tryFetch = (req, left) => fetch(req).then(response => {
+        if (!response.ok && left > 0) return tryFetch(new Request(req.url + (req.url.includes('?') ? '&' : '?') + '_swr=' + left, { cache: 'reload' }), left - 1);
         if (response.ok && response.type === 'basic') caches.open(CACHE).then(cache => cache.put(request, response.clone()));
         return response;
-      }).catch(() => cached || Response.error());
+      });
+      const network = tryFetch(request, 3).catch(() => cached || Response.error());
       return cached || network;
     })
   );

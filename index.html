@@ -46,7 +46,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232d6a5f'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='white'%3E%E5%8C%96%3C/text%3E%3C/svg%3E">
   <meta name="description" content="化工工艺学考前复习：50 道原题加补充填空、31 条知识点讲义、公式与易混速查、闭卷 100 分模拟卷，单选填空自动判分。">
   <title>首页 · 化工工艺学期末复习</title>
-  <link rel="stylesheet" href="assets/styles.css?v=5">
+  <link rel="stylesheet" href="assets/styles.css?v=6" onerror="var l=this,c=+(l.dataset.r||0);if(c<6){l.dataset.r=c+1;setTimeout(function(){l.href='assets/styles.css?v=6&_r='+c},500+c*400)}">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -142,8 +142,40 @@
     <a href="guide.html"><span class="nav-icon" aria-hidden="true">☷</span><span>讲义</span></a>
   </nav>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-  <script src="data/questions.js?v=5"></script>
-  <script src="assets/common.js?v=5"></script>
-  <script src="assets/home.js?v=5"></script>
+  <p id="boot-status" class="boot-status" role="status" aria-live="polite">正在加载题库与页面脚本…</p>
+  <script>
+    (function () {
+      // GitHub Pages CDN 偶发对个别静态文件返回 503；按依赖顺序逐个加载并对失败文件自动重试，避免整页脚本不执行
+      var files = ["data/questions.js?v=6", "assets/common.js?v=6", "assets/home.js?v=6"];
+      var statusEl = document.getElementById('boot-status');
+      function loadOne(url, attempt, cb) {
+        var s = document.createElement('script');
+        s.src = attempt ? url + (url.indexOf('?') >= 0 ? '&' : '?') + '_r=' + attempt : url;
+        s.async = false;
+        s.onload = function () { cb(); };
+        s.onerror = function () {
+          s.parentNode && s.parentNode.removeChild(s);
+          if (attempt < 6) {
+            var delay = 500 + attempt * 400;
+            if (statusEl) statusEl.textContent = '网络抖动，正在自动重试加载脚本（第 ' + attempt + ' 次重试）…';
+            setTimeout(function () { loadOne(url, attempt + 1, cb); }, delay);
+          } else {
+            if (statusEl) statusEl.innerHTML = '部分脚本多次加载失败（网络对 GitHub 访问不稳定）。<a href="javascript:location.reload()">点此刷新重试</a>';
+          }
+        };
+        document.head.appendChild(s);
+      }
+      var idx = 0;
+      function next() {
+        if (idx >= files.length) {
+          if (statusEl) statusEl.remove();
+          return;
+        }
+        var url = files[idx++];
+        loadOne(url, 0, next);
+      }
+      next();
+    })();
+  </script>
 </body>
 </html>
