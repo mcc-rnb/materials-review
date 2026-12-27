@@ -474,3 +474,67 @@ td:first-child { font-weight: 650; white-space: nowrap; }
   table[data-cols="2"] td:first-child { width: 32%; white-space: normal; }
   table[data-cols="1"] { min-width: 0; }
 }
+
+/* 化工工艺学适配（v5）：考试信息条、填空作答、得分点勾选、知识点卡片 */
+.exam-banner {
+  margin: 0 0 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--primary);
+  border-radius: var(--radius);
+  background: var(--primary-soft);
+}
+.exam-banner-title { margin: 0; font-size: 14px; font-weight: 750; color: var(--text); }
+.exam-banner-score { margin: 6px 0 0; font-size: 12.5px; color: var(--text); line-height: 1.7; }
+.exam-banner-link { display: inline-block; margin-top: 8px; font-size: 12.5px; font-weight: 650; color: var(--primary); text-decoration: none; }
+
+.guide-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin: 0 0 16px; padding: 13px 16px;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+  color: var(--text); text-decoration: none;
+}
+.guide-banner strong { display: block; font-size: 14px; }
+.guide-banner small { display: block; margin-top: 3px; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+.guide-banner > span:last-child { color: var(--primary); font-size: 20px; }
+
+.fill-panel { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 16px; }
+.fill-input {
+  width: 100%; min-height: 52px; box-sizing: border-box; padding: 11px 14px;
+  font-size: 17px; color: var(--text); background: var(--surface-soft);
+  border: 1.5px solid var(--line); border-radius: 12px;
+}
+.fill-input:focus { border-color: var(--primary); outline: none; }
+.fill-input:disabled { opacity: .85; }
+@media (min-width: 620px) { .fill-panel { grid-template-columns: 1fr auto; } }
+
+.explain-line { margin: 8px 0 0; opacity: .92; line-height: 1.7; }
+.inline-link-button {
+  margin-top: 10px; padding: 7px 13px; font-size: 13px; font-weight: 600;
+  color: var(--primary); background: transparent; border: 1px solid var(--primary); border-radius: 999px; cursor: pointer;
+}
+.point-list { list-style: none; margin: 6px 0 8px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.point-item { display: flex; align-items: flex-start; gap: 9px; font-size: 13px; line-height: 1.7; cursor: pointer; color: var(--text); }
+.point-item input[type="checkbox"] { margin-top: 4px; width: 16px; height: 16px; accent-color: var(--primary); flex: none; }
+.self-hint { margin: 8px 0 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
+.points-count { color: var(--primary); }
+.score-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.score-chip {
+  min-width: 52px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 9px;
+  background: var(--surface); color: var(--text); font-size: 14px; font-weight: 650; cursor: pointer;
+}
+.score-chip:hover { border-color: var(--primary); color: var(--primary); }
+.ref-result { margin: 0 0 8px; font-weight: 650; color: var(--primary); }
+.ref-steps-title { margin: 8px 0 4px; font-weight: 650; font-size: 13px; }
+.steps-list { margin: 0; padding-left: 20px; font-size: 13px; line-height: 1.8; }
+.ref-explain { margin-top: 8px; font-size: 12px; color: var(--muted); line-height: 1.7; }
+
+.kp-card { padding: 13px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.kp-head { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.kp-id { font-size: 11px; font-weight: 800; color: var(--primary); background: var(--primary-soft); padding: 2px 7px; border-radius: 6px; }
+.kp-title { font-size: 14px; font-weight: 700; color: var(--text); }
+.kp-tag { font-size: 10px; padding: 2px 6px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.tag-extra { color: var(--primary); border-color: var(--primary); }
+.kp-content p { margin: 8px 0 0; font-size: 13.5px; line-height: 1.8; color: var(--text); }
+.kp-content strong { color: var(--primary); }
+.kp-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; margin-top: 8px; font-size: 11px; color: var(--muted); }
+.kp-practice-link { color: var(--primary); font-weight: 650; text-decoration: none; }

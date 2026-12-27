@@ -1,11 +1,10 @@
-/* 工程材料基础期末复习站：静态页面与题库可离线使用 */
-const CACHE = 'materials-review-v4';
+/* 化工工艺学期末复习站：静态页面与题库可离线使用 */
+const CACHE = 'materials-review-chem-v1';
 const CORE = [
   './', './index.html', './quiz.html', './guide.html',
-  './assets/styles.css?v=4', './assets/common.js?v=4', './assets/home.js?v=4',
-  './assets/quiz.js?v=4', './assets/guide.js?v=4',
-  './data/questions.js?v=4', './data/guide.js?v=4',
-  './assets/img/cct.png', './assets/img/fe-c.svg', './assets/img/ttt.svg'
+  './assets/styles.css?v=5', './assets/common.js?v=5', './assets/home.js?v=5',
+  './assets/quiz.js?v=5', './assets/guide.js?v=5',
+  './data/questions.js?v=5', './data/guide.js?v=5'
 ];
 self.addEventListener('install', event => {
   event.waitUntil(

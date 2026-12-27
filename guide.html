@@ -43,100 +43,88 @@
       });
     })();
   </script>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232d6a5f'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='white'%3E%E6%9D%90%3C/text%3E%3C/svg%3E">
-  <meta name="description" content="工程材料基础期末讲义：考试地图、复习计划、全书主线、11 章表格、Fe–Fe₃C/TTT/CCT 图、易混对照与公式速查。">
-  <title>讲义 · 工程材料基础期末复习</title>
-  <link rel="stylesheet" href="assets/styles.css?v=4">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232d6a5f'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='white'%3E%E5%8C%96%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="化工工艺学考前讲义：考试地图、今晚冲刺计划、7 个专题 31 条知识点、公式数字速查与易混对照。">
+  <title>讲义 · 化工工艺学期末复习</title>
+  <link rel="stylesheet" href="assets/styles.css?v=5">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
   <header class="site-header shell">
     <div class="header-row">
       <a class="brand" href="index.html" aria-label="返回复习站首页">
-        <span class="brand-mark">材</span>
-        <span class="brand-name">工程材料基础 · 期末复习</span>
+        <span class="brand-mark">化</span>
+        <span class="brand-name">化工工艺学 · 期末复习</span>
       </a>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换到日间模式" aria-pressed="true" title="切换到日间模式">
         <span class="theme-toggle-icon" aria-hidden="true">☀</span>
         <span class="theme-toggle-label">日间</span>
       </button>
     </div>
-    <p class="header-sub">期末自测 · 讲义</p>
+    <p class="header-sub">期末自测 · 知识点讲义</p>
   </header>
 
   <main id="main" class="shell page-main guide-page">
     <section class="guide-hero">
-      <p class="eyebrow">BUILD THE FRAMEWORK FIRST</p>
-      <h1>先抓主线，<br>再按章补洞。</h1>
-      <p>按《工程材料基础 期末复习手册》整理：先看考试地图和全书主线，再按章过“主线 + 必背 + 表格”，最后只翻易混表和公式速查。</p>
-      <p class="hero-actions"><a class="pdf-download" href="assets/materials-review.pdf" download="工程材料基础_期末复习手册.pdf">下载 PDF 版 ↓</a></p>
+      <p class="eyebrow">EXAM TOMORROW · FOCUS ON KEY POINTS</p>
+      <h1>31 条知识点，<br>按 7 个专题过一遍。</h1>
+      <p>全部来自《化工工艺学 期末题库与知识点》。标注“PPT 补充”的 K30、K31 不在录音重点范围内；其余 29 条均为录音重点（core）。每条知识点下面可以直接点“练关联题”。</p>
     </section>
 
     <label class="search-box">
       <span class="search-icon" aria-hidden="true">⌕</span>
-      <input id="guide-search" type="search" placeholder="搜索：Fe–Fe₃C、杠杆、TTT、回火脆性、晶间腐蚀、W18Cr4V……" autocomplete="off">
+      <input id="guide-search" type="search" placeholder="搜索：歧化、催化重整、冷煤气效率、德士古、H2/CO、水煤浆……" autocomplete="off">
       <span id="search-count" class="search-count"></span>
     </label>
 
     <nav class="guide-toc" aria-label="讲义目录">
-      <a class="toc-chip" href="#block-map">考试地图</a>
-      <a class="toc-chip" href="#block-plan">复习计划</a>
-      <a class="toc-chip" href="#block-mainline">全书主线</a>
-      <a class="toc-chip" href="#block-chapters">11 章讲义</a>
+      <a class="toc-chip" href="#block-exam">考试地图</a>
+      <a class="toc-chip" href="#block-plan">今晚冲刺计划</a>
+      <a class="toc-chip" href="#block-chapters">7 个专题知识点</a>
+      <a class="toc-chip" href="#block-formulas">公式数字速查</a>
       <a class="toc-chip" href="#block-confusions">易混对照</a>
-      <a class="toc-chip" href="#block-formulas">公式速查</a>
-      <a class="toc-chip" href="#block-bilibili">B站补课</a>
     </nav>
 
-    <section class="section-block" id="block-map" aria-labelledby="map-title">
-      <div class="section-heading"><div><p class="section-kicker">EXAM MAP</p><h2 id="map-title">考试地图：先拿稳哪些分</h2></div><span class="section-note">表格可左右滑动</span></div>
-      <div id="sec-map" class="guide-section"></div>
+    <section class="section-block" id="block-exam" aria-labelledby="exam-title">
+      <div class="section-heading"><div><p class="section-kicker">EXAM MAP</p><h2 id="exam-title">考试地图与答题时间分配</h2></div><span class="section-note">表格可左右滑动</span></div>
+      <div id="sec-exam" class="guide-section"></div>
     </section>
 
     <section class="section-block" id="block-plan" aria-labelledby="plan-title">
-      <div class="section-heading"><div><p class="section-kicker">STUDY PLAN</p><h2 id="plan-title">复习计划：7 天够用，3 天也能冲</h2></div></div>
+      <div class="section-heading"><div><p class="section-kicker">CRASH PLAN · 12/27 → 12/28</p><h2 id="plan-title">考前冲刺计划（今晚 + 明天）</h2></div></div>
       <div id="sec-plan" class="guide-section"></div>
     </section>
 
-    <section class="section-block" id="block-mainline" aria-labelledby="mainline-title">
-      <div class="section-heading"><div><p class="section-kicker">THE BIG PICTURE</p><h2 id="mainline-title">全书主线：一张图串起来</h2></div></div>
-      <div id="sec-mainline" class="guide-section"></div>
-    </section>
-
     <section class="section-block" id="block-chapters" aria-labelledby="chapters-title">
-      <div class="section-heading"><div><p class="section-kicker">CHAPTERS</p><h2 id="chapters-title">11 章讲义</h2></div><button id="btn-expand-all" class="text-button" type="button">全部展开</button></div>
+      <div class="section-heading"><div><p class="section-kicker">KNOWLEDGE POINTS</p><h2 id="chapters-title">7 个专题 · 31 条知识点</h2></div><button id="btn-expand-all" class="text-button" type="button">全部展开</button></div>
       <div id="chapter-toc" class="chapter-toc"></div>
       <div id="chapter-guide-list" class="difficulty-cards"></div>
-      <div id="guide-no-results" class="empty-state compact-empty" hidden><h2>没有找到相关内容</h2><p>换一个关键词试试，例如“回火”“杠杆”“铸铁”。</p></div>
-    </section>
-
-    <section class="section-block" id="block-confusions" aria-labelledby="confusions-title">
-      <div class="section-heading"><div><p class="section-kicker">CONFUSION PAIRS</p><h2 id="confusions-title">易混概念对照</h2></div><span class="section-note">判断 / 选择丢分点</span></div>
-      <div id="sec-confusions" class="guide-section"></div>
     </section>
 
     <section class="section-block" id="block-formulas" aria-labelledby="formulas-title">
-      <div class="section-heading"><div><p class="section-kicker">FORMULA &amp; DATA</p><h2 id="formulas-title">公式与数据速查</h2></div><span class="section-note">考前 10 分钟只看这一节</span></div>
+      <div class="section-heading"><div><p class="section-kicker">FORMULA &amp; NUMBERS</p><h2 id="formulas-title">公式与数字速查</h2></div><span class="section-note">进考场前 10 分钟看这个</span></div>
       <div id="sec-formulas" class="guide-section"></div>
     </section>
 
-    <section class="section-block" id="block-bilibili" aria-labelledby="bilibili-title">
-      <div class="section-heading"><div><p class="section-kicker">BILIBILI</p><h2 id="bilibili-title">B站补课清单</h2></div><span class="section-note">按需观看，5–15 分钟一段</span></div>
-      <div id="sec-bilibili" class="guide-section"></div>
+    <section class="section-block" id="block-confusions" aria-labelledby="confusions-title">
+      <div class="section-heading"><div><p class="section-kicker">CONFUSION PAIRS</p><h2 id="confusions-title">易混概念对照</h2></div><span class="section-note">选择 / 填空 / 简答丢分点</span></div>
+      <div id="sec-confusions" class="guide-section"></div>
     </section>
 
-    <p class="source-note">讲义内容取自《工程材料基础 期末复习手册》（西安交通大学机械类课程，2026 秋 · 期末复习）。该手册以 2026 秋 10 份课程 PPT 为主干整理，<strong>不是学校官方考纲</strong>；最终范围、题型和分值以任课老师最后一次通知为准。</p>
+    <div id="guide-no-results" class="empty-state compact-empty" hidden><h2>没有找到相关内容</h2><p>换一个关键词试试，例如“热裂解”“变换”“芳烃”“气化”。</p></div>
+
+    <p class="source-note">讲义内容取自《化工工艺学 期末题库与知识点》（西安交通大学化工本研 2401，依据课程 PPT 与 2026-12-22 录音逐字稿整理）。该资料注明<strong>不是官方考纲</strong>；最终考试范围与要求以任课老师通知为准。冲刺计划与 150 分钟时间分配为复习建议。</p>
   </main>
 
   <nav class="bottom-nav" aria-label="主要导航">
     <a href="index.html"><span class="nav-icon" aria-hidden="true">⌂</span><span>首页</span></a>
     <a href="quiz.html?mode=random"><span class="nav-icon" aria-hidden="true">✓</span><span>刷题</span></a>
-    <a class="active" href="guide.html" aria-current="page"><span class="nav-icon" aria-hidden="true">☷</span><span>讲义</span></a>
+    <a class="active" aria-current="page" href="guide.html"><span class="nav-icon" aria-hidden="true">☷</span><span>讲义</span></a>
   </nav>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-  <script src="data/questions.js?v=4"></script>
-  <script src="data/guide.js?v=4"></script>
-  <script src="assets/common.js?v=4"></script>
-  <script src="assets/guide.js?v=4"></script>
+  <script src="data/questions.js?v=5"></script>
+  <script src="data/guide.js?v=5"></script>
+  <script src="assets/common.js?v=5"></script>
+  <script src="assets/guide.js?v=5"></script>
 </body>
 </html>

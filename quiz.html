@@ -43,25 +43,25 @@
       });
     })();
   </script>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232d6a5f'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='white'%3E%E6%9D%90%3C/text%3E%3C/svg%3E">
-  <meta name="description" content="工程材料基础期末刷题：分章练习、客观题自动判分、主观题自评、闭卷模拟卷与错题重做。">
-  <title>刷题 · 工程材料基础期末复习</title>
-  <link rel="stylesheet" href="assets/styles.css?v=4">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232d6a5f'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='white'%3E%E5%8C%96%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="化工工艺学期末刷题：专题练习、单选填空自动判分、简答计算得分点自评、闭卷模拟卷与错题重做。">
+  <title>刷题 · 化工工艺学期末复习</title>
+  <link rel="stylesheet" href="assets/styles.css?v=5">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到题目</a>
   <header class="site-header shell compact-header">
     <div class="header-row">
       <a class="brand" href="index.html" aria-label="返回复习站首页">
-        <span class="brand-mark">材</span>
-        <span class="brand-name">工程材料基础 · 期末复习</span>
+        <span class="brand-mark">化</span>
+        <span class="brand-name">化工工艺学 · 期末复习</span>
       </a>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换到日间模式" aria-pressed="true" title="切换到日间模式">
         <span class="theme-toggle-icon" aria-hidden="true">☀</span>
         <span class="theme-toggle-label">日间</span>
       </button>
     </div>
-    <p class="header-sub">期末自测 · 刷题</p>
+    <p class="header-sub">化工工艺学 · 刷题</p>
   </header>
 
   <main id="main" class="shell page-main quiz-page">
@@ -92,11 +92,18 @@
       <p id="question-source" class="question-source" hidden></p>
       <div class="question-tools"><button id="btn-exclude" class="exclude-button" type="button" aria-label="剔除这道题，本章以后不再出现" hidden>剔除这题</button></div>
       <div id="option-list" class="option-list"></div>
+      <div id="fill-panel" class="fill-panel" hidden>
+        <input id="fill-input" class="fill-input" type="text" placeholder="在横线上填你的答案" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+        <button id="btn-confirm-fill" class="button primary-button" type="button">提交答案</button>
+      </div>
       <div id="subjective-panel" class="subjective-panel" hidden>
         <button id="btn-reveal-answer" class="button secondary-button full-button" type="button">查看参考答案</button>
         <div id="reference-answer" class="reference-answer" hidden>
           <p class="reference-kicker">参考答案 · 自评用</p>
           <div id="reference-body" class="reference-body"></div>
+          <div id="points-panel" class="points-panel" hidden></div>
+          <p id="self-hint" class="self-hint"></p>
+          <div id="score-chips" class="score-chips" hidden></div>
           <div id="self-grade" class="self-grade" hidden>
             <button id="btn-self-correct" class="button primary-button" type="button">我答对了</button>
             <button id="btn-self-wrong" class="button secondary-button" type="button">还要再看</button>
@@ -135,8 +142,8 @@
     <a href="guide.html"><span class="nav-icon" aria-hidden="true">☷</span><span>讲义</span></a>
   </nav>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
-  <script src="data/questions.js?v=4"></script>
-  <script src="assets/common.js?v=4"></script>
-  <script src="assets/quiz.js?v=4"></script>
+  <script src="data/questions.js?v=5"></script>
+  <script src="assets/common.js?v=5"></script>
+  <script src="assets/quiz.js?v=5"></script>
 </body>
 </html>

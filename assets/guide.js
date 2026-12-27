@@ -1,4 +1,4 @@
-/* 工程材料基础复习站：讲义渲染（考试地图 / 复习计划 / 全书主线 / 11 章 / 易混 / 公式 / B站清单） */
+/* 化工工艺学复习站：讲义渲染（考试地图 / 今晚冲刺计划 / 7 个专题 31 条知识点 / 公式数字速查 / 易混对照） */
 (function () {
   'use strict';
   const data = window.GUIDE_DATA;
@@ -12,10 +12,15 @@
     return el;
   }
   function register(el, text) {
+    el.dataset.si = '1';
     searchable.push({ el, text: String(text || '').toLowerCase() });
     return el;
   }
-
+  function paraWithBold(text, className) {
+    const p = make('p', className);
+    Review.renderInline(p, text);
+    return p;
+  }
   function buildTable(title, cols, rows) {
     const card = make('section', 'comparison-card');
     if (title) card.appendChild(make('h3', '', title));
@@ -40,7 +45,8 @@
       const tr = make('tr');
       row.forEach(value => {
         const td = make('td');
-        td.appendChild(make('span', '', value));
+        td.appendChild(make('span'));
+        Review.renderInline(td.querySelector('span'), value);
         tr.appendChild(td);
       });
       tbody.appendChild(tr);
@@ -50,96 +56,57 @@
     card.appendChild(scroll);
     return card;
   }
-
   function buildList(title, items, className) {
     const box = make('div', className || 'note-list');
     if (title) box.appendChild(make('h4', '', title));
     const ul = make('ul');
-    items.forEach(text => ul.appendChild(make('li', '', text)));
+    items.forEach(text => {
+      const li = make('li');
+      Review.renderInline(li, text);
+      ul.appendChild(li);
+    });
     box.appendChild(ul);
     return box;
   }
-
-  function buildCard(title, items) {
-    const card = make('div', 'info-card');
+  function buildCard(title, items, className) {
+    const card = make('div', className || 'info-card');
     card.appendChild(make('h3', '', title));
     const ul = make('ul');
-    items.forEach(text => ul.appendChild(make('li', '', text)));
+    items.forEach(text => {
+      const li = make('li');
+      Review.renderInline(li, text);
+      ul.appendChild(li);
+    });
     card.appendChild(ul);
     return card;
   }
 
-  /* ---------------------------------------------------------- 考试地图 */
-  function renderMap() {
-    const box = $('sec-map');
-    box.appendChild(make('p', 'lead-text', data.map.lead));
-    const table = buildTable('11 章优先级与最常见考法', data.map.cols, data.map.rows);
-    box.appendChild(register(table, '考试地图 ' + JSON.stringify(data.map.rows)));
-    box.appendChild(make('p', 'note-box', data.map.boundary));
+  /* 考试地图 */
+  function renderExam() {
+    const box = $('sec-exam');
+    box.appendChild(paraWithBold(data.exam.lead, 'lead-text'));
+    box.appendChild(register(buildTable('正式卷题型与分值（闭卷 A 卷 150 分钟）', data.exam.cols, data.exam.rows), '考试地图 ' + JSON.stringify(data.exam.rows)));
+    box.appendChild(register(make('p', 'note-box', data.exam.note), data.exam.note));
     const grid = make('div', 'card-grid');
-    data.map.must.forEach(group => {
-      const card = buildCard(group.title, group.items);
-      grid.appendChild(register(card, group.title + JSON.stringify(group.items)));
+    data.exam.must.forEach(g => {
+      grid.appendChild(register(buildCard(g.title, g.items), g.title + JSON.stringify(g.items)));
     });
     box.appendChild(grid);
   }
 
-  /* ---------------------------------------------------------- 复习计划 */
+  /* 冲刺计划 */
   function renderPlan() {
     const box = $('sec-plan');
-    const seven = buildTable('7 天复习计划', data.plan.cols, data.plan.rows);
-    box.appendChild(register(seven, '7 天计划 ' + JSON.stringify(data.plan.rows)));
+    box.appendChild(paraWithBold(data.plan.lead, 'lead-text'));
     const grid = make('div', 'card-grid');
-    data.plan.three.forEach(group => {
-      const card = buildCard(group.title, group.items);
-      grid.appendChild(register(card, group.title + JSON.stringify(group.items)));
+    data.plan.blocks.forEach(g => {
+      grid.appendChild(register(buildCard(g.title, g.items), g.title + JSON.stringify(g.items)));
     });
     box.appendChild(grid);
-    const daily = buildTable('每天 90 分钟怎么分', data.plan.daily.cols, data.plan.daily.rows);
-    box.appendChild(register(daily, '每天 90 分钟 ' + JSON.stringify(data.plan.daily.rows)));
-    const avoid = buildList('不要这样复习', data.plan.avoid, 'note-list warn-list');
-    box.appendChild(register(avoid, '不要这样复习 ' + JSON.stringify(data.plan.avoid)));
+    box.appendChild(register(buildList('这三个坑别踩', data.plan.avoid, 'note-list warn-list'), '注意 ' + JSON.stringify(data.plan.avoid)));
   }
 
-  /* ---------------------------------------------------------- 全书主线 */
-  function renderMainline() {
-    const box = $('sec-mainline');
-    box.appendChild(make('p', 'lead-text', data.mainline.intro));
-    const chain = make('div', 'chain');
-    data.mainline.chain.forEach((node, i) => {
-      if (i) chain.appendChild(make('span', 'chain-arrow', '→'));
-      chain.appendChild(make('span', 'chain-node', node));
-    });
-    box.appendChild(chain);
-    box.appendChild(make('p', 'note-box', data.mainline.line));
-
-    const grid = make('div', 'card-grid');
-    data.mainline.three.forEach(item => {
-      const card = make('div', 'info-card');
-      card.appendChild(make('h3', '', item.title));
-      card.appendChild(make('p', '', item.text));
-      const link = make('a', 'card-chapter-link', `对应第 ${item.chapter} 章 →`);
-      link.href = `quiz.html?ch=${item.chapter}`;
-      card.appendChild(link);
-      grid.appendChild(register(card, item.title + item.text));
-    });
-    box.appendChild(grid);
-
-    const skeleton = buildList('答题万能骨架（选材 + 工艺路线 + 组织大题）', data.mainline.skeleton, 'note-list');
-    box.appendChild(register(skeleton, '答题万能骨架 ' + JSON.stringify(data.mainline.skeleton)));
-
-    const qGrid = make('div', 'card-grid');
-    data.mainline.questions.forEach(q => {
-      const card = make('div', 'info-card');
-      card.appendChild(make('h3', '', q.title));
-      card.appendChild(make('p', '', q.text));
-      qGrid.appendChild(register(card, q.title + q.text));
-    });
-    box.appendChild(qGrid);
-    box.appendChild(make('p', 'note-box', data.mainline.tail));
-  }
-
-  /* ---------------------------------------------------------- 11 章讲义 */
+  /* 7 个专题知识点 */
   function renderChapters() {
     const box = $('chapter-guide-list');
     const toc = $('chapter-toc');
@@ -149,65 +116,53 @@
       const summary = make('summary');
       summary.appendChild(make('span', 'card-index', String(chapter.no).padStart(2, '0')));
       const titleBox = make('span', 'card-title');
-      titleBox.appendChild(make('span', 'chapter-title-main', `第 ${chapter.no} 章　${chapter.name}`));
-      titleBox.appendChild(make('span', 'chapter-title-sub', `${chapter.stars} · ${chapter.title}`));
+      titleBox.appendChild(make('span', 'chapter-title-main', `专题 ${chapter.no} · ${chapter.name}`));
+      titleBox.appendChild(make('span', 'chapter-title-sub', `${chapter.title} · ${chapter.kps.length} 条知识点`));
       summary.appendChild(titleBox);
       summary.appendChild(make('span', 'card-toggle', '+'));
       details.appendChild(summary);
 
       const body = make('div', 'difficulty-body');
-      body.appendChild(make('p', 'chapter-line', chapter.line));
-      body.appendChild(make('p', 'chapter-exam', `最常见考法：${chapter.exam}`));
+      body.appendChild(make('p', 'chapter-exam', `本专题主线：${chapter.line}　｜　${chapter.summary}`));
 
-      const figures = [];
-      if (chapter.figure) figures.push(chapter.figure);
-      if (Array.isArray(chapter.figures)) figures.push(...chapter.figures);
-      figures.forEach(fig => {
-        const figure = make('figure', 'guide-figure');
-        const link = make('a', 'guide-figure-link');
-        link.href = fig.src;
-        link.target = '_blank';
-        link.rel = 'noopener';
-        link.setAttribute('aria-label', `放大查看：${fig.caption}`);
-        const img = make('img');
-        img.src = fig.src;
-        img.alt = fig.caption;
-        img.loading = 'lazy';
-        link.appendChild(img);
-        figure.appendChild(link);
-        figure.appendChild(make('figcaption', '', fig.caption));
-        body.appendChild(figure);
+      chapter.kps.forEach(kp => {
+        const card = make('div', 'kp-card');
+        const head = make('div', 'kp-head');
+        head.appendChild(make('span', 'kp-id', kp.id));
+        const t = make('span', 'kp-title');
+        Review.renderInline(t, kp.title);
+        head.appendChild(t);
+        head.appendChild(make('span', 'kp-tag' + (kp.isExtra ? ' tag-extra' : ''), kp.importance));
+        if (kp.isExtra) head.appendChild(make('span', 'kp-tag tag-extra', kp.scope));
+        card.appendChild(head);
+
+        const content = make('div', 'kp-content');
+        Review.renderLines(content, kp.md);
+        card.appendChild(content);
+
+        const foot = make('div', 'kp-foot');
+        foot.appendChild(make('span', 'kp-source', `出处：${kp.source}`));
+        if (kp.qCount > 0) {
+          const link = make('a', 'kp-practice-link', `练关联题（${kp.qCount} 题）→`);
+          link.href = `quiz.html?mode=kp&k=${encodeURIComponent(kp.id)}`;
+          foot.appendChild(link);
+        }
+        card.appendChild(foot);
+        body.appendChild(register(card, `${chapter.name} ${kp.id} ${kp.title} ${kp.md} ${kp.source} ${kp.scope} ${kp.importance}`));
       });
 
-      chapter.tables.forEach(table => {
-        const card = buildTable(table.title, table.cols, table.rows);
-        body.appendChild(register(card, table.title + JSON.stringify(table.rows)));
-      });
-
-      if (chapter.must.length) body.appendChild(register(buildList('必背清单', chapter.must, 'note-list must-list'), '必背 ' + JSON.stringify(chapter.must)));
-      if (chapter.traps.length) body.appendChild(register(buildList('高频陷阱', chapter.traps, 'note-list warn-list'), '陷阱 ' + JSON.stringify(chapter.traps)));
-      if (chapter.selfTest.length) body.appendChild(register(buildList('一分钟自测', chapter.selfTest, 'note-list'), '自测 ' + JSON.stringify(chapter.selfTest)));
-
-      const link = make('a', 'card-chapter-link', `练第 ${chapter.no} 章的题 →`);
+      const link = make('a', 'card-chapter-link', `去刷专题 ${chapter.no}「${chapter.name}」的题 →`);
       link.href = `quiz.html?ch=${chapter.no}`;
       body.appendChild(link);
       details.appendChild(body);
       box.appendChild(details);
+      details.dataset.chapterText = `专题 ${chapter.no} ${chapter.name} ${chapter.title} ${chapter.line}`;
 
       const tocLink = make('a', 'toc-chip', `${String(chapter.no).padStart(2, '0')} ${chapter.name}`);
       tocLink.href = `#guide-ch-${chapter.no}`;
       tocLink.addEventListener('click', () => { details.open = true; });
       toc.appendChild(tocLink);
 
-      const fullText = [
-        `第${chapter.no}章 ${chapter.name} ${chapter.title} ${chapter.line} ${chapter.exam}`,
-        JSON.stringify(chapter.tables),
-        JSON.stringify(chapter.must),
-        JSON.stringify(chapter.traps),
-        JSON.stringify(chapter.selfTest),
-        JSON.stringify(figures)
-      ].join(' ');
-      register(details, fullText);
       details.addEventListener('toggle', updateExpandLabel);
     });
   }
@@ -217,66 +172,56 @@
     $('btn-expand-all').textContent = cards.some(x => !x.open) ? '全部展开' : '全部收起';
   }
 
-  /* ---------------------------------------------------------- 易混对照 */
-  function renderConfusions() {
-    const card = buildTable('易混概念对照表', data.confusions.cols, data.confusions.rows);
-    $('sec-confusions').appendChild(register(card, '易混 ' + JSON.stringify(data.confusions.rows)));
-  }
-
-  /* ---------------------------------------------------------- 公式速查 */
+  /* 公式与数字速查 */
   function renderFormulas() {
     const box = $('sec-formulas');
-    const grid = make('div', 'card-grid');
-    const mech = buildCard(data.formulas.mech_title, data.formulas.mech);
-    grid.appendChild(register(mech, data.formulas.mech_title + JSON.stringify(data.formulas.mech)));
-    const craft = buildCard(data.formulas.craft_title, data.formulas.craft);
-    grid.appendChild(register(craft, data.formulas.craft_title + JSON.stringify(data.formulas.craft)));
-    box.appendChild(grid);
-    const table = buildTable('关键数据速查', data.formulas.cols, data.formulas.rows);
-    box.appendChild(register(table, '数据 ' + JSON.stringify(data.formulas.rows)));
-    box.appendChild(register(make('p', 'note-box warn-box', data.formulas.units), data.formulas.units));
+    box.appendChild(paraWithBold(data.formulas.lead, 'lead-text'));
+    box.appendChild(register(buildTable('核心公式与规则', data.formulas.cols, data.formulas.rows), '公式 ' + JSON.stringify(data.formulas.rows)));
+    box.appendChild(register(buildTable('必背数字', ['项目', '数值'], data.formulas.numbers), '数字 ' + JSON.stringify(data.formulas.numbers)));
   }
 
-  /* ---------------------------------------------------------- B站清单 */
-  function renderBilibili() {
-    const box = $('sec-bilibili');
-    box.appendChild(make('p', 'lead-text', data.bilibili.lead));
-    [data.bilibili.primary, data.bilibili.extra].forEach(item => {
-      const card = make('div', 'info-card');
-      card.appendChild(make('h3', '', item.title));
-      const dl = make('dl');
-      [['来源', item.source], ['对应本册', item.match], ['适合', item.fit]].forEach(([label, value]) => {
-        dl.appendChild(make('dt', '', label));
-        dl.appendChild(make('dd', '', value));
-      });
-      card.appendChild(dl);
-      box.appendChild(register(card, item.title + item.source + item.match + item.fit));
-    });
-    const grid = make('div', 'card-grid');
-    grid.appendChild(register(buildCard('这样看才有效', data.bilibili.good), JSON.stringify(data.bilibili.good)));
-    grid.appendChild(register(buildCard('不要这样看', data.bilibili.bad), JSON.stringify(data.bilibili.bad)));
-    box.appendChild(grid);
-    box.appendChild(register(make('p', 'note-box', data.bilibili.note), data.bilibili.note));
-    box.appendChild(make('p', 'note-box strong-box', data.bilibili.closing));
+  /* 易混对照 */
+  function renderConfusions() {
+    $('sec-confusions').appendChild(register(buildTable('易混概念对照表', data.confusions.cols, data.confusions.rows), '易混 ' + JSON.stringify(data.confusions.rows)));
   }
 
-  /* ---------------------------------------------------------- 搜索 */
+  /* 搜索 */
   function filterGuide() {
     const q = $('guide-search').value.trim().toLowerCase();
-    let visible = 0;
-    searchable.forEach(item => {
-      const match = !q || item.text.includes(q);
-      item.el.hidden = !match;
-      if (match) {
-        visible += 1;
-        if (q && item.el.tagName === 'DETAILS') item.el.open = true;
+    // 专题内部所有知识点卡片
+    document.querySelectorAll('.chapter-card').forEach(details => {
+      const matchChapter = q && (details.dataset.chapterText || '').toLowerCase().includes(q);
+      let anyVisible = false;
+      details.querySelectorAll('.kp-card').forEach(card => {
+        const item = searchable.find(s => s.el === card);
+        const match = !q || matchChapter || (item && item.text.includes(q));
+        card.hidden = !match;
+        if (match) anyVisible = true;
+      });
+      details.hidden = !anyVisible;
+      details.open = Boolean(q && anyVisible); // 搜索时展开命中专题，清空后收起，状态始终确定
+    });
+
+    // 非专题卡片（考试地图、计划、公式、易混）
+    searchable.forEach(s => {
+      if (s.el.classList.contains('kp-card')) return;
+      const match = !q || s.text.includes(q);
+      s.el.hidden = !match;
+    });
+
+    document.querySelectorAll('.section-block').forEach(sec => {
+      if (sec.id === 'block-chapters') {
+        const chShown = [...sec.querySelectorAll('.chapter-card')].filter(el => !el.hidden).length;
+        sec.hidden = Boolean(q) && chShown === 0;
+      } else {
+        const shown = [...sec.querySelectorAll('[data-si]')].filter(el => !el.hidden).length;
+        sec.hidden = Boolean(q) && shown === 0;
       }
     });
-    $('search-count').textContent = q ? `${visible} 项` : '';
-    $('guide-no-results').hidden = !q || visible > 0;
-    if (!q) {
-      document.querySelectorAll('.chapter-card').forEach(x => { x.hidden = false; });
-    }
+    const totalMatches = [...document.querySelectorAll('[data-si]')].filter(el => !el.hidden).length;
+    $('search-count').textContent = q ? `${totalMatches} 项` : '';
+    $('guide-no-results').hidden = !q || totalMatches > 0;
+    updateExpandLabel();
   }
 
   $('guide-search').addEventListener('input', filterGuide);
@@ -287,12 +232,10 @@
     updateExpandLabel();
   });
 
-  renderMap();
+  renderExam();
   renderPlan();
-  renderMainline();
   renderChapters();
-  renderConfusions();
   renderFormulas();
-  renderBilibili();
+  renderConfusions();
   updateExpandLabel();
 })();
